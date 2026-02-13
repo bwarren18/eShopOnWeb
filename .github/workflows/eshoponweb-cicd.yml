@@ -9,7 +9,7 @@ env:
   SUBSCRIPTION_ID: 09317ce9-f09b-4c0e-aabe-8a6d88bf1253
 
   # Web App (site) name
-  WEBAPP_NAME: eshoponweb-webapp-bwarren18
+  WEBAPP_NAME: eshoponweb-webapp59142529
 
   # App Service Plan name allowed by lab policy
   APP_SERVICE_PLAN_NAME: appserviceplan-eshoponweb-webapp59142529
