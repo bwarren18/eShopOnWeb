@@ -1,23 +1,30 @@
-param webAppName string // = uniqueString(resourceGroup().id) // unique String gets created from az cli instructions
-param sku string = 'S1' // The SKU of App Service Plan
+@description('Name of the Web App')
+param webAppName string
+
+@description('Name of the App Service Plan (must match lab policy)')
+param appServicePlanName string
+
+@description('Azure region')
 param location string = resourceGroup().location
 
-var appServicePlanName = toLower('AppServicePlan-${webAppName}')
+@description('App Service Plan SKU allowed by lab policy')
+param skuName string = 'S1'
 
 resource appServicePlan 'Microsoft.Web/serverfarms@2022-09-01' = {
   name: appServicePlanName
   location: location
-  properties: {
-    reserved: true
-  }
   sku: {
-    name: sku
+    name: skuName
+  }
+  properties: {
+    reserved: true // Linux
   }
 }
-resource appService 'Microsoft.Web/sites@2022-09-01' = {
+
+resource webApp 'Microsoft.Web/sites@2022-09-01' = {
   name: webAppName
-  kind: 'app'
   location: location
+  kind: 'app'
   properties: {
     serverFarmId: appServicePlan.id
     siteConfig: {
