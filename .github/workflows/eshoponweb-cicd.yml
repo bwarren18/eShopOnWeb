@@ -75,6 +75,13 @@ jobs:
         with:
           creds: ${{ secrets.AZURE_CREDENTIALS }}
 
+      # Debug vars
+      - name: Echo variables
+        run: |
+          echo "WEBAPP_NAME=${{ env.WEBAPP_NAME }}"
+          echo "APP_SERVICE_PLAN_NAME=${{ env.APP_SERVICE_PLAN_NAME }}"
+          echo "RESOURCE_GROUP=${{ env.RESOURCE_GROUP }}"
+          
       # Deploy Azure WebApp using Bicep file
       - name: deploy
         uses: azure/arm-deploy@v2
